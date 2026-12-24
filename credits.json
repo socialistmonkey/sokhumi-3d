@@ -1,0 +1,319 @@
+{
+ "game": "სოხუმი",
+ "note": "ხმები, მანქანები, ადამიანები, ხეების მოდელები და ცნობილი შენობები ამ თამაშისთვის კოდითაა შექმნილი. Wikimedia Commons-ის ფოტოები მხოლოდ ფორმის შესადარებლად ვნახეთ, პიქსელები თამაშში არ არის.",
+ "items": [
+  {
+   "name": "Overture Maps 2026-12-16.0 (შენობები, გზები, მიწა, წყალი, ადგილები)",
+   "author": "Overture Maps Foundation; OpenStreetMap contributors; Microsoft; Google; Meta",
+   "link": "https://docs.overturemaps.org/attribution/",
+   "license": "ODbL 1.0 (ადგილები: CDLA Permissive 2.0)",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "changes": "ამოჭრილია სოხუმის ფართობზე, გადაყვანილია მეტრებში; სიმაღლეები, რომლებიც მონაცემში არ იყო, შეფასებულია; გზაზე გადმოსული 223 კონტური გაწეულია მაქსიმუმ 4 მეტრით",
+   "files": [
+    "data/buildings.json.gz",
+    "data/index.json.gz",
+    "data/props.json.gz",
+    "data/streets.bin",
+    "data/streets.json"
+   ]
+  },
+  {
+   "name": "OpenStreetMap (გაჩერებები, გადასასვლელები, შუქნიშნები, მილსადენები, კიბეები, კონტურები), 2026-12-24",
+   "author": "© OpenStreetMap contributors",
+   "link": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "changes": "გაფილტრულია და გადაყვანილია თამაშის ფორმატში; რუსული და აფხაზური ქუჩის სახელები ქართულად გადმოტანილია ავტომატურად",
+   "files": [
+    "data/props.json.gz",
+    "data/index.json.gz"
+   ]
+  },
+  {
+   "name": "Terrain Tiles (რელიეფი: SRTM, GMTED2010, ETOPO1 და სხვა)",
+   "author": "Mapzen, AWS Open Data; NASA; USGS; NOAA",
+   "link": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+   "license": "ღია მონაცემები, წყაროს მითითებით",
+   "license_url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+   "changes": "5-მეტრიანი ბადე, მოსწორებული გზებთან, შენობებთან და მდინარეებთან; შორეული მთები 60 კმ-მდე გამარტივებულია",
+   "files": [
+    "data/height.bin",
+    "data/far*"
+   ]
+  },
+  {
+   "name": "Copernicus Sentinel-2 L2A, 2025-09-23 (S2C_37TFH)",
+   "author": "Contains modified Copernicus Sentinel data 2025, ESA",
+   "link": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+   "license": "Copernicus-ის თავისუფალი და ღია ლიცენზია",
+   "license_url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+   "changes": "ფერი გასწორებულია და შერეულია მიწისა და სახურავების ფერად",
+   "files": [
+    "data/ground.webp",
+    "data/buildings.json.gz"
+   ]
+  },
+  {
+   "name": "High Resolution Canopy Height Map (ხეების ადგილი და სიმაღლე)",
+   "author": "Meta და World Resources Institute; Tolan et al., 2024",
+   "link": "https://registry.opendata.aws/dataforgood-fb-forests/",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "changes": "სიმაღლის რუკიდან ამოღებულია ცალკეული ხის წერტილები; გზებსა და სახლებზე მოხვედრილი ხეები მოშორებულია",
+   "files": [
+    "data/trees.bin"
+   ]
+  },
+  {
+   "name": "სოხუმის კონტური",
+   "author": "sakartvelo-3d",
+   "link": "https://sakartvelo-3d.higgsfield.app",
+   "license": "პროექტის მონაწილეებისთვის მოწოდებული",
+   "license_url": "https://sakartvelo-3d.higgsfield.app",
+   "changes": "უცვლელია",
+   "files": [
+    "outline.geojson"
+   ]
+  },
+  {
+   "name": "Asphalt 02 (ტექსტურა)",
+   "author": "Rob Tuytel",
+   "link": "https://polyhaven.com/a/asphalt_02",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Hexagonal Concrete Paving (ტექსტურა)",
+   "author": "Stephan Seeliger",
+   "link": "https://polyhaven.com/a/hexagonal_concrete_paving",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Gravel Road (ტექსტურა)",
+   "author": "Amal Kumar",
+   "link": "https://polyhaven.com/a/gravel_road",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Leafy Grass (ტექსტურა)",
+   "author": "Charlotte Baglioni",
+   "link": "https://polyhaven.com/a/leafy_grass",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Forest Leaves 03 (ტექსტურა)",
+   "author": "Rob Tuytel, Dimitrios Savva",
+   "link": "https://polyhaven.com/a/forest_leaves_03",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Pebble Ground 01 (ტექსტურა)",
+   "author": "Rob Tuytel",
+   "link": "https://polyhaven.com/a/pebble_ground_01",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Plaster Grey 04 (ტექსტურა)",
+   "author": "Rob Tuytel",
+   "link": "https://polyhaven.com/a/plaster_grey_04",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Concrete Wall 008 (ტექსტურა)",
+   "author": "Dario Barresi, Charlotte Baglioni",
+   "link": "https://polyhaven.com/a/concrete_wall_008",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Brick Wall 10 (ტექსტურა)",
+   "author": "Dimitrios Savva",
+   "link": "https://polyhaven.com/a/brick_wall_10",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Old Stone Wall (ტექსტურა)",
+   "author": "Charlotte Baglioni",
+   "link": "https://polyhaven.com/a/old_stone_wall",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Clay Roof Tiles 02 (ტექსტურა)",
+   "author": "Amal Kumar",
+   "link": "https://polyhaven.com/a/clay_roof_tiles_02",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Corrugated Iron 02 (ტექსტურა)",
+   "author": "Jenelle van Heerden, Sergej Majboroda",
+   "link": "https://polyhaven.com/a/corrugated_iron_02",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Roof Slates 02 (ტექსტურა)",
+   "author": "Rob Tuytel",
+   "link": "https://polyhaven.com/a/roof_slates_02",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Damaged Plaster (ტექსტურა)",
+   "author": "Amal Kumar",
+   "link": "https://polyhaven.com/a/damaged_plaster",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Rusty Corrugated Iron (ტექსტურა)",
+   "author": "Charlotte Baglioni",
+   "link": "https://polyhaven.com/a/rusty_corrugated_iron",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Bark Brown 02 (ტექსტურა)",
+   "author": "Rob Tuytel",
+   "link": "https://polyhaven.com/a/bark_brown_02",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Palm Tree Bark (ტექსტურა)",
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "link": "https://polyhaven.com/a/palm_tree_bark",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "Concrete Floor Worn 001 (ტექსტურა)",
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "link": "https://polyhaven.com/a/concrete_floor_worn_001",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "დაპატარავებულია და ჩასმულია საერთო ტექსტურაში",
+   "files": [
+    "data/detail.jpg",
+    "data/normal.jpg"
+   ]
+  },
+  {
+   "name": "three.js 0.188.0",
+   "author": "three.js authors",
+   "link": "https://github.com/mrdoob/three.js",
+   "license": "MIT",
+   "license_url": "https://github.com/mrdoob/three.js/blob/dev/LICENSE",
+   "changes": "უცვლელია",
+   "files": [
+    "lib/three.module.js",
+    "lib/three.core.js"
+   ]
+  },
+  {
+   "name": "Noto Serif Georgian, Noto Sans Georgian",
+   "author": "The Noto Project Authors",
+   "link": "https://github.com/notofonts/georgian",
+   "license": "SIL OFL 1.1",
+   "license_url": "https://openfontlicense.org",
+   "changes": "woff2, მხოლოდ საჭირო ნიშნები",
+   "files": [
+    "fonts/serif-ka.woff2",
+    "fonts/sans-ka.woff2"
+   ]
+  }
+ ]
+}
