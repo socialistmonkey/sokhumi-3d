@@ -1,8 +1,8 @@
 {
  "game": "სოხუმი",
  "game_en": "Sokhumi",
- "note_en": "Sounds, car wrecks, litter, map ornament, tree models and the famous buildings were made in code for this game. Wikimedia Commons photos were only viewed to compare shapes; none of their pixels are in the game.",
- "note": "ხმები, მანქანის ჩონჩხები, ნაგავი, რუკის ორნამენტი, ხეების მოდელები და ცნობილი შენობები ამ თამაშისთვის კოდითაა შექმნილი. Wikimedia Commons-ის ფოტოები მხოლოდ ფორმის შესადარებლად ვნახეთ, პიქსელები თამაშში არ არის.",
+ "note_en": "Sounds, car wrecks, litter, tree models and the famous buildings were made in code for this game. Wikimedia Commons photos were only viewed to compare shapes; none of their pixels are in the game.",
+ "note": "ხმები, მანქანის ჩონჩხები, ნაგავი, ხეების მოდელები და ცნობილი შენობები ამ თამაშისთვის კოდითაა შექმნილი. Wikimedia Commons-ის ფოტოები მხოლოდ ფორმის შესადარებლად ვნახეთ, პიქსელები თამაშში არ არის.",
  "items": [
   {
    "name": "Overture Maps 2026-12-16.0 (შენობები, გზები, მიწა, წყალი, ადგილები)",
