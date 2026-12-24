@@ -34,6 +34,7 @@ async function boot(){
 let last=0,acc=0,fr=0,slow=0;const st={fps:0,ms:0,calls:0,tris:0};window.STAT=st;window.G={cam,scene,ren,bike,T,applyTime,goTo,U,tiles,trees,Q,D,H,ll,PLACES,TRI};
 function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000,.1);last=now;U.uT.value+=dt;
  if(mode==='intro'){const t=U.uT.value*.022,c=ll(41.0215,42.9985);cam.position.set(c[0]-250+Math.sin(t+3.3)*650,135,c[1]+Math.cos(t+.35)*720);cam.lookAt(c[0]+60,26,c[1]-330)}else stepBike(dt,cam);
+ {const s=Math.sin(bike.h),c=Math.cos(bike.h);U.uBL.value.set(bike.x+s*.55,bike.y+.85,bike.z-c*.55,mode==='play'&&!bike.fly?U.uNight.value*1.5:0);U.uBD.value.set(s,-.1,-c).normalize()}
  const p=cam.position,hh=p.y-H(p.x,p.z);U.uCam.value.copy(p);if(hh>220)U.uCam.value.set(1e6,0,1e6);
  tiles.updateTiles(p.x,p.z,hh>260?120:Q.R);tiles.work(mode==='intro'?9:4.5);trees.updateTrees(p.x,p.z,Q.q?9000:3500);props.updateProps(p.x,p.z,dt,hh,U.uNight.value);updateLandmarks(p,dt);
  if(Q.q){const f=mode==='intro'?new THREE.Vector3(0,0,-160):new THREE.Vector3(0,0,-(bike.fly?Math.min(70+hh*.6,90):48));f.applyQuaternion(cam.quaternion);env.follow(p.x+f.x,H(p.x+f.x,p.z+f.z)+Math.min(hh*.3,30),p.z+f.z)}
