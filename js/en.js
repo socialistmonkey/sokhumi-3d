@@ -260,6 +260,7 @@ export const EN={
 "მთავარი სტადიონი": "The main stadium",
 "ახალი რაიონი": "New District",
 "საბჭოთა ცხრასართულიანები": "Soviet nine-storey blocks",
+"აფხაზეთი საქართველოა": "Abkhazia is Georgia",
 "სოხუმი": "Sokhumi",
 "სოხუმი ველოსიპედით": "Sokhumi by bicycle",
 "სოხუმის 3D ხედი": "3D view of Sokhumi",

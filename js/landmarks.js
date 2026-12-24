@@ -1,7 +1,7 @@
 // Hand-built places. Footprints are real (OSM/Overture); shapes were modelled by eye from Wikimedia Commons photos.
 import * as THREE from '../lib/three.module.js';
 import {D,H,ll,lerp,rnd,clamp} from './core.js';
-import {build,buildD} from './mats.js';import {MB,lay,hip,base} from './mesh.js';import {buildingAt} from './tiles.js';
+import {build,buildD} from './mats.js';import {MB,lay,hip,base} from './mesh.js';import {buildingAt} from './tiles.js';import {flag} from './flags.js';
 export const PLACES=[];const W=[238,236,229],W2=[222,218,208],ST=[206,184,146],DK=[52,56,62],GOLD=[214,160,62],GL=[36,46,52];const PL=lay(6),CO=lay(17),SN=lay(9),GD=[46,1,0,0],GS=[48,1,0,0],BK=[6,1,40,0];
 let m,md,dm,anim=[],cur=[];
 // local frame: origin x,z and direction u (along the front); n points out of the front
@@ -68,6 +68,8 @@ export function initLandmarks(sc,skip){const at=(lo,la)=>{const p=ll(lo,la);retu
   // terrace and steps
   for(let k=0;k<8;k++)f.box(0,hb+3+k*.45,-.15-k*.15-.9,12,.45+3*(k===0),1.05,CO,[176,170,158]);
   {const X=386,Z=92,g=new Fr(X,Z,-.968,.25,H(X,Z)-.2);g.box(0,0,0,3,2.4,.5,CO,[128,126,122]);g.box(0,0,.5,2.3,1.75,.6,CO,[118,116,114]);g.box(0,0,1.1,1.85,1.35,5.2,CO,[122,120,118]);for(const q of[2.4,3.7,5])g.box(0,0,1.1+q-1.1,1.87,1.37,.05,CO,[70,68,66])}
+  // Georgian and Abkhaz flags on equal poles, either side of the empty pedestal
+  for(const[a,k]of[[8.8,'ge'],[-7.2,'ab']]){const b=41,q=f.p(a,b),g=new Fr(q[0],q[1],f.ux,f.uz,H(q[0],q[1])-.15);g.box(0,0,0,1.1,1.1,.4,CO,[196,190,178]);g.box(0,0,.4,.7,.7,.5,CO,[206,200,188]);g.cyl(0,0,.9,.12,.06,17,10,PL,[236,238,240]);{const s=m;m=dm;g.lathe(0,0,17.88,[[.05,0],[.15,.1],[.17,.2],[.1,.32],[0,.36]],10,GD,GOLD);m=s}const F=flag(k,4.2);F.position.set(q[0]-f.ux*.08,g.y+17.7,q[1]-f.uz*.08);F.rotation.y=Math.atan2(f.nx,f.nz);sc.add(F);LOD.push([F,q[0],g.y+16,q[1],1500])}
   end(sc,420);add('მთავრობის სახლის ნანგრევი','совет министров government house ruin','თავისუფლების მოედანი, დამწვარი 1993 წელს',41.0194,43.0033)}}
  // ---- cathedral, seen from the apse side in the photos
  {const i=at(41.01452,43.00606);if(i>=0){skip.add(i);begin();const y=D.b[i][4]/100-.1,f=new Fr(10.1,-150.9,-.983,.185,y),w=[244,243,238],rf=[112,120,126],dk=[52,50,50];const o4={arch:1,t:.16,tc:w,d:.25,r:w};
