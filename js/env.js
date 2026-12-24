@@ -32,11 +32,14 @@ export function initEnv(scene,ren,q){
 export let water;
 export function lampMap(L){const w=2500,h=1600,a=new Uint8Array(w*h*2),R=5;for(let j=0;j<h;j++)for(let i=0;i<w;i++)a[(j*w+i)*2+1]=clamp(H(X0+i*4+2,Z0+j*4+2)/1.3,0,255);for(const l of L){const cx=(l[0]/100-X0)/4,cz=(l[1]/100-Z0)/4;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const x=Math.round(cx)+i,z=Math.round(cz)+j;if(x<0||z<0||x>=w||z>=h)continue;const d=Math.hypot(x+.5-cx,z+.5-cz)/R;if(d>1)continue;const k=(z*w+x)*2;a[k]=Math.min(255,a[k]+230*Math.pow(1-d,1.9))}}const t=new THREE.DataTexture(a,w,h,THREE.RGFormat);t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;return t}
 let pm,envS,envM,lastE=-9;
+const GR=new THREE.Color();
 export function setTime(hr,ren,scene,cl){const dec=-.05,lat=.7505,ha=(hr-12.55)/12*Math.PI,sy=Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(ha),sx=-Math.cos(dec)*Math.sin(ha),sz=-(Math.sin(dec)-Math.sin(lat)*sy)/Math.cos(lat);const el=sy;V.set(sx,sy,sz).normalize();const night=1-sstep(-.12,.07,el),low=1-sstep(.0,.42,el),day=1-night;U.uNight.value=night;
  const moon=el<-.03;U.uSun.value.copy(V);if(moon)V.set(-.35,.62,.55).normalize();sun.userData.d=V.clone();
  SK.uZen.value.setRGB(lerp(.07,.085,low)*day+.0035*night,lerp(.215,.17,low)*day+.006*night,lerp(.60,.40,low)*day+.017*night);SK.uHor.value.setRGB(lerp(.47,.86,low)*day+.012*night,lerp(.63,.53,low)*day+.015*night,lerp(.80,.40,low)*day+.028*night);SK.uSunC.value.setRGB(1.25*day,lerp(1.13,.6,low)*day,lerp(.95,.26,low)*day);SK.uCl.value=cl;
+ // overcast: grey sky, weak sun, haze closing in
+ const ov=sstep(.5,.85,cl);for(const[c,k]of[[SK.uZen.value,.62],[SK.uHor.value,.5]]){const g=(c.r*.3+c.g*.5+c.b*.2)*(c===SK.uZen.value?1.35:.92);c.lerp(GR.setRGB(g*.97,g,g*1.05),ov*k)}SK.uSunC.value.multiplyScalar(1-.5*ov);U.uHD.value=lerp(9500,4000,ov);
  U.uHaze.value.copy(SK.uHor.value).multiplyScalar(.9).lerp(SK.uZen.value,.22);U.uHazeS.value.copy(SK.uHor.value).add(SK.uSunC.value.clone().multiplyScalar(.12));
- if(moon){sun.color.setRGB(.5,.64,1);sun.intensity=.22}else{sun.color.setRGB(1,lerp(.95,.62,low),lerp(.86,.32,low));sun.intensity=4.9*sstep(-.03,.16,el)}
+ if(moon){sun.color.setRGB(.5,.64,1);sun.intensity=.22}else{sun.color.setRGB(1,lerp(.95,.62,low),lerp(.86,.32,low));sun.intensity=4.9*sstep(-.03,.16,el)*(1-.55*ov)}
  hemi.color.setRGB(.62*day+.05,.76*day+.07,day+.13);hemi.groundColor.setRGB(.4*day+.03,.36*day+.03,.27*day+.03);hemi.intensity=.42*day+.32+1.5*night;
  if(!pm){pm=new THREE.PMREMGenerator(ren);envS=new THREE.Scene();envM=new THREE.Mesh(new THREE.SphereGeometry(10,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:sky.material.uniforms,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:skyF+'varying vec3 d;void main(){vec3 n=normalize(d);vec3 c=skyC(n,0.);if(n.y<0.)c=mix(uHor*.55,vec3(.16,.15,.12)*(1.-uNight*.95),smoothstep(0.,.35,-n.y));gl_FragColor=vec4(c,1.);}'}));envS.add(envM)}
  const o=envRT;envRT=pm.fromScene(envS,.02);scene.environment=envRT.texture;scene.environmentIntensity=.62;o?.dispose();ren.toneMappingExposure=lerp(.70,1.45,night)}

@@ -18,7 +18,7 @@ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(68,1,.12,60000);
 const size=()=>{ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<innerHeight?78:66;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
 const img=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(Error(u));i.src=u});
 async function arr(u){const i=await img(u),n=i.height/i.width,s=i.width,c=document.createElement('canvas');c.width=s;c.height=i.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);const d=new Uint8Array(g.getImageData(0,0,s,i.height).data.buffer);const t=new THREE.DataArrayTexture(d,s,s,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=mobile?2:8;t.needsUpdate=true;return t}
-export const T={hr:+(url.get('t')||10.2),cl:+(url.get('cl')||.42)};export const applyTime=()=>env.setTime(T.hr,ren,scene,T.cl);
+export const T={hr:+(url.get('t')||10.2),cl:+(url.get('cl')||.8)};export const applyTime=()=>env.setTime(T.hr,ren,scene,T.cl);
 let mode='intro';export const play=(fly)=>{mode='play';applyTime();$('start').classList.add('off');document.body.classList.remove('intro');$('hud').hidden=false;setFly(fly);initAudio();$('c').focus()};
 // the memorial mode keeps its own light and gives the old one back
 let kept=null;export function memorial(v){if(v===mem)return;const go=()=>{if(v){kept=[T.hr,T.cl];T.hr=16.7;T.cl=.75;if(mode==='intro')play(false);setFly(false);teleport(...ll(41.0197,43.0031),-14)}else if(kept){[T.hr,T.cl]=kept;kept=null}setMemorial(v);applyTime();$('veil').classList.remove('s')};$('veil').classList.add('s');setTimeout(go,900)}
@@ -41,7 +41,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000
  if(mode==='intro'){introCam()}else stepBike(dt,cam);
  {const s=Math.sin(bike.h),c=Math.cos(bike.h);U.uBL.value.set(bike.x+s*.55,bike.y+.85,bike.z-c*.55,mode==='play'&&!bike.fly?U.uNight.value*1.5:0);U.uBD.value.set(s,-.1,-c).normalize()}
  const p=cam.position,hh=p.y-H(p.x,p.z);U.uCam.value.copy(p);if(hh>220)U.uCam.value.set(1e6,0,1e6);
- tiles.updateTiles(p.x,p.z,hh>260?120:Q.R);tiles.work(mode==='intro'?9:4.5);trees.updateTrees(p.x,p.z,Q.q?9000:3500);props.updateProps(p.x,p.z,dt,hh,U.uNight.value);updateLandmarks(p,dt);
+ tiles.updateTiles(p.x,p.z,hh>260?120:Q.R);tiles.work(mode==='intro'?9:4.5);trees.updateTrees(p.x,p.z,Q.q?9000:3500);props.updateProps(p.x,p.z,dt,hh,U.uNight.value);if(!(st.k=(st.k||0)+1&15))for(const c of D.chunks)if(c.mesh)c.mesh.visible=hh>30||c.L.length>25||Math.hypot(c.cx-p.x,c.cz-p.z)<2400;updateLandmarks(p,dt);
  if(Q.q){const f=mode==='intro'?new THREE.Vector3(0,0,-160):new THREE.Vector3(0,0,-(bike.fly?Math.min(70+hh*.6,90):48));f.applyQuaternion(cam.quaternion);env.follow(p.x+f.x,H(p.x+f.x,p.z+f.z)+Math.min(hh*.3,30),p.z+f.z)}
  ren.info.reset();ren.render(scene,cam);st.calls=ren.info.render.calls;st.tris=ren.info.render.triangles;acc+=dt;fr++;if(acc>1){st.fps=fr/acc;if(!document.hidden&&!url.has('auto')){if(st.fps<40&&pr>.75){if(++slow>2){pr=Math.max(.75,pr-.2);ren.setPixelRatio(pr);size();slow=0}}else slow=0}acc=0;fr=0}
  if(mode==='play'){updateUI(dt);updateAudio(dt);updateNotes(dt,mem);updateMemorial(dt)}}
