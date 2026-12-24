@@ -14,7 +14,7 @@ export const put=(el,ka)=>{el.dataset.ka=ka;el.textContent=t(ka)};
 export const onLang=f=>sub.push(f);
 // drawn words on the start screen; the real text stays for screen readers
 const lets=()=>document.querySelectorAll('[data-let]').forEach(e=>{const k=e.dataset.let;e.innerHTML=LET[k][lang==='ka'?0:1]+'<span class="vh"></span>';e.lastChild.textContent=t(k);e.classList.add('l')});
-export function paint(){lets();document.documentElement.lang=lang;document.title=t('სოხუმი ველოსიპედით');for(const[n,s]of nodes)n.nodeValue=n.nodeValue.replace(/\S[\s\S]*\S|\S/,()=>t(s));for(const[e,a,s]of attrs)e.setAttribute(a,t(s));document.querySelectorAll('[data-ka]').forEach(e=>e.textContent=t(e.dataset.ka));
+export function paint(){lets();document.documentElement.lang=lang;document.title=t('სოხუმი');for(const[n,s]of nodes)n.nodeValue=n.nodeValue.replace(/\S[\s\S]*\S|\S/,()=>t(s));for(const[e,a,s]of attrs)e.setAttribute(a,t(s));document.querySelectorAll('[data-ka]').forEach(e=>e.textContent=t(e.dataset.ka));
  document.querySelectorAll('.lang').forEach(b=>{b.textContent=lang==='ka'?'English':'ქართული';b.lang=lang==='ka'?'en':'ka'});document.querySelectorAll('a[href^="credits"]').forEach(a=>a.href=lang==='ka'?'credits.html':'credits-en.html')}
 export function setLang(l){lang=l;try{localStorage.setItem('sokhumi-lang',l)}catch{}const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);history.replaceState(null,'',u)}paint();sub.forEach(f=>f())}
 const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(GE.test(n.nodeValue)&&!p.closest('.lang,[data-let]')&&p.tagName!=='SCRIPT')nodes.push([n,n.nodeValue.trim()])}

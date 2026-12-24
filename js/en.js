@@ -263,7 +263,6 @@ export const EN={
 "შემქმნელი:": "Created by",
 "აფხაზეთი საქართველოა": "Abkhazia is Georgia",
 "სოხუმი": "Sokhumi",
-"სოხუმი ველოსიპედით": "Sokhumi by bicycle",
 "სოხუმის 3D ხედი": "3D view of Sokhumi",
 "კმ/სთ": "km/h",
 "რუკის გახსნა": "Open the map",
