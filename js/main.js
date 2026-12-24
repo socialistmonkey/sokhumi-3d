@@ -7,6 +7,7 @@ import * as trees from './trees.js';
 import * as props from './props.js';
 import {initBike,bike,stepBike,look,keys,teleport,setFly} from './bike.js';
 import {initUI,updateUI,msg} from './ui.js';
+import {put} from './i18n.js';
 import {initAudio,updateAudio} from './audio.js';
 import {initLandmarks,updateLandmarks,PLACES,TRI} from './landmarks.js';
 const $=i=>document.getElementById(i),url=new URLSearchParams(location.search),mobile=matchMedia('(pointer:coarse)').matches;
@@ -20,16 +21,16 @@ export const T={hr:+(url.get('t')||10.2),cl:+(url.get('cl')||.42)};export const 
 let mode='intro';export const play=(fly)=>{mode='play';$('start').classList.add('off');$('hud').hidden=false;setFly(fly);initAudio();$('c').focus()};
 export const goTo=(x,z,h,label)=>{teleport(x,z,h);tiles.updateTiles(bike.x,bike.z,Q.R,true);if(label)msg(label)};
 async function boot(){
- const pg=p=>{$('ld').firstChild.style.width=(p*92)+'%';$('lt').textContent='იტვირთება '+Math.round(p*100)+'%'};
+ const pg=p=>{$('ld').firstChild.style.width=(p*92)+'%';put($('lt'),'იტვირთება '+Math.round(p*100)+'%')};
  const [,gi,mi,det,nor]=await Promise.all([load(pg),img('data/ground.webp'),img('data/mask.png'),arr('data/detail.jpg'),arr('data/normal.jpg')]);
- $('lt').textContent='ქალაქი შენდება';await new Promise(r=>setTimeout(r));
+ put($('lt'),'ქალაქი შენდება');await new Promise(r=>setTimeout(r));
  const tx=(i,a=1)=>{const t=new THREE.Texture(i);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=a;t.needsUpdate=true;return t};
  U.uGround.value=tx(gi,8);U.uMask.value=tx(mi);U.uDet.value=det;U.uNor.value=nor;U.uNoise.value=env.noiseTex();props.setMask(mi);D.gimg=gi;
  env.initEnv(scene,ren,Q.q);tiles.initCollide();initLandmarks(scene,tiles.skip);tiles.initTiles(scene);props.initProps(scene,Q.q);U.uLamp.value=env.lampMap(D.p.lamps);trees.initTrees(scene,ren,!mobile);applyTime();
  let at=url.get('at')?.split(',').map(Number);if(!at||at.length<2||at.some(isNaN))at=[41.0197,43.0031,0];const[x,z]=ll(at[0],at[1]);initBike(scene,cam,$('c'));teleport(x,z,at[2]||0,!url.get('at'));
  if(url.has('y')){bike.fly=true;bike.fy=+url.get('y');bike.pitch=+(url.get('p')||0)*Math.PI/180}
  tiles.queueChunks(bike.x,bike.z);tiles.updateTiles(bike.x,bike.z,Q.R);initUI();
- const N=()=>{const n=tiles.nearLeft();if(url.has('auto')?n>0:n>14){tiles.work(24);$('ld').firstChild.style.width='96%';requestAnimationFrame(N)}else{$('ld').firstChild.style.width='100%';$('lt').textContent='მზადაა';$('ride').disabled=$('fly').disabled=false;$('ride').onclick=()=>play(false);$('fly').onclick=()=>play(true);if(url.has('auto')){mode='play';$('start').hidden=true;$('hud').hidden=url.get('auto')==='0'}window.READY=1;last=performance.now();requestAnimationFrame(frame)}};N()}
+ const N=()=>{const n=tiles.nearLeft();if(url.has('auto')?n>0:n>14){tiles.work(24);$('ld').firstChild.style.width='96%';requestAnimationFrame(N)}else{$('ld').firstChild.style.width='100%';put($('lt'),'მზადაა');$('ride').disabled=$('fly').disabled=false;$('ride').onclick=()=>play(false);$('fly').onclick=()=>play(true);if(url.has('auto')){mode='play';$('start').hidden=true;$('hud').hidden=url.get('auto')==='0'}window.READY=1;last=performance.now();requestAnimationFrame(frame)}};N()}
 let last=0,acc=0,fr=0,slow=0;const st={fps:0,ms:0,calls:0,tris:0};window.STAT=st;window.G={cam,scene,ren,bike,T,applyTime,goTo,U,tiles,trees,Q,D,H,ll,PLACES,TRI};
 function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000,.1);last=now;U.uT.value+=dt;
  if(mode==='intro'){const t=U.uT.value*.022,c=ll(41.0215,42.9985);cam.position.set(c[0]-250+Math.sin(t+3.3)*650,135,c[1]+Math.cos(t+.35)*720);cam.lookAt(c[0]+60,26,c[1]-330)}else stepBike(dt,cam);
@@ -38,4 +39,4 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000
  if(Q.q){const f=mode==='intro'?new THREE.Vector3(0,0,-160):new THREE.Vector3(0,0,-(bike.fly?Math.min(70+hh*.6,90):48));f.applyQuaternion(cam.quaternion);env.follow(p.x+f.x,H(p.x+f.x,p.z+f.z)+Math.min(hh*.3,30),p.z+f.z)}
  ren.info.reset();ren.render(scene,cam);st.calls=ren.info.render.calls;st.tris=ren.info.render.triangles;acc+=dt;fr++;if(acc>1){st.fps=fr/acc;if(!document.hidden&&!url.has('auto')){if(st.fps<40&&pr>.75){if(++slow>2){pr=Math.max(.75,pr-.2);ren.setPixelRatio(pr);size();slow=0}}else slow=0}acc=0;fr=0}
  if(mode==='play'){updateUI(dt);updateAudio(dt)}}
-boot().catch(e=>{console.error(e);$('lt').textContent='ვერ ჩაიტვირთა. განაახლე გვერდი და სცადე თავიდან.'});
+boot().catch(e=>{console.error(e);put($('lt'),'ვერ ჩაიტვირთა. განაახლე გვერდი და სცადე თავიდან.')});

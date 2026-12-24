@@ -1,5 +1,7 @@
 {
  "game": "სოხუმი",
+ "game_en": "Sokhumi",
+ "note_en": "Sounds, cars, people, tree models and the famous buildings were made in code for this game. Wikimedia Commons photos were only viewed to compare shapes; none of their pixels are in the game.",
  "note": "ხმები, მანქანები, ადამიანები, ხეების მოდელები და ცნობილი შენობები ამ თამაშისთვის კოდითაა შექმნილი. Wikimedia Commons-ის ფოტოები მხოლოდ ფორმის შესადარებლად ვნახეთ, პიქსელები თამაშში არ არის.",
  "items": [
   {
@@ -15,7 +17,10 @@
     "data/props.json.gz",
     "data/streets.bin",
     "data/streets.json"
-   ]
+   ],
+   "name_en": "Overture Maps 2026-12-16.0 (buildings, roads, land, water, places)",
+   "license_en": "ODbL 1.0 (places: CDLA Permissive 2.0)",
+   "changes_en": "Cut to the Sokhumi area and converted to metres; heights missing from the data are estimated; 223 outlines that overlapped a road were moved by at most 4 metres"
   },
   {
    "name": "OpenStreetMap (გაჩერებები, გადასასვლელები, შუქნიშნები, მილსადენები, კიბეები, კონტურები), 2026-12-24",
@@ -27,7 +32,10 @@
    "files": [
     "data/props.json.gz",
     "data/index.json.gz"
-   ]
+   ],
+   "name_en": "OpenStreetMap (stops, crossings, traffic lights, pipelines, steps, outlines), 2026-12-24",
+   "license_en": "ODbL 1.0",
+   "changes_en": "Filtered and converted to the game format; Russian and Abkhaz street names were automatically rendered in Georgian, and from there in English"
   },
   {
    "name": "Terrain Tiles (რელიეფი: SRTM, GMTED2010, ETOPO1 და სხვა)",
@@ -39,7 +47,10 @@
    "files": [
     "data/height.bin",
     "data/far*"
-   ]
+   ],
+   "name_en": "Terrain Tiles (relief: SRTM, GMTED2010, ETOPO1 and others)",
+   "license_en": "Open data, with attribution",
+   "changes_en": "5-metre grid, levelled along roads, buildings and rivers; distant mountains are simplified out to 60 km"
   },
   {
    "name": "Copernicus Sentinel-2 L2A, 2025-09-23 (S2C_37TFH)",
@@ -51,7 +62,10 @@
    "files": [
     "data/ground.webp",
     "data/buildings.json.gz"
-   ]
+   ],
+   "name_en": "Copernicus Sentinel-2 L2A, 2025-09-23 (S2C_37TFH)",
+   "license_en": "Copernicus free and open licence",
+   "changes_en": "Colour corrected and blended into the ground and roof colours"
   },
   {
    "name": "High Resolution Canopy Height Map (ხეების ადგილი და სიმაღლე)",
@@ -62,7 +76,10 @@
    "changes": "სიმაღლის რუკიდან ამოღებულია ცალკეული ხის წერტილები; გზებსა და სახლებზე მოხვედრილი ხეები მოშორებულია",
    "files": [
     "data/trees.bin"
-   ]
+   ],
+   "name_en": "High Resolution Canopy Height Map (tree positions and heights)",
+   "license_en": "CC BY 4.0",
+   "changes_en": "Individual tree points extracted from the height map; trees that fell on roads and houses were removed"
   },
   {
    "name": "სოხუმის კონტური",
@@ -73,7 +90,10 @@
    "changes": "უცვლელია",
    "files": [
     "outline.geojson"
-   ]
+   ],
+   "name_en": "Sokhumi outline",
+   "license_en": "Provided to project participants",
+   "changes_en": "Unchanged"
   },
   {
    "name": "Asphalt 02 (ტექსტურა)",
@@ -85,7 +105,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Asphalt 02 (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Hexagonal Concrete Paving (ტექსტურა)",
@@ -97,7 +120,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Hexagonal Concrete Paving (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Gravel Road (ტექსტურა)",
@@ -109,7 +135,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Gravel Road (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Leafy Grass (ტექსტურა)",
@@ -121,7 +150,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Leafy Grass (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Forest Leaves 03 (ტექსტურა)",
@@ -133,7 +165,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Forest Leaves 03 (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Pebble Ground 01 (ტექსტურა)",
@@ -145,7 +180,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Pebble Ground 01 (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Plaster Grey 04 (ტექსტურა)",
@@ -157,7 +195,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Plaster Grey 04 (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Concrete Wall 008 (ტექსტურა)",
@@ -169,7 +210,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Concrete Wall 008 (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Brick Wall 10 (ტექსტურა)",
@@ -181,7 +225,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Brick Wall 10 (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Old Stone Wall (ტექსტურა)",
@@ -193,7 +240,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Old Stone Wall (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Clay Roof Tiles 02 (ტექსტურა)",
@@ -205,7 +255,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Clay Roof Tiles 02 (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Corrugated Iron 02 (ტექსტურა)",
@@ -217,7 +270,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Corrugated Iron 02 (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Roof Slates 02 (ტექსტურა)",
@@ -229,7 +285,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Roof Slates 02 (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Damaged Plaster (ტექსტურა)",
@@ -241,7 +300,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Damaged Plaster (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Rusty Corrugated Iron (ტექსტურა)",
@@ -253,7 +315,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Rusty Corrugated Iron (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Bark Brown 02 (ტექსტურა)",
@@ -265,7 +330,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Bark Brown 02 (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Palm Tree Bark (ტექსტურა)",
@@ -277,7 +345,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Palm Tree Bark (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "Concrete Floor Worn 001 (ტექსტურა)",
@@ -289,7 +360,10 @@
    "files": [
     "data/detail.jpg",
     "data/normal.jpg"
-   ]
+   ],
+   "name_en": "Concrete Floor Worn 001 (texture)",
+   "license_en": "CC0 1.0",
+   "changes_en": "Reduced in size and packed into a shared texture"
   },
   {
    "name": "three.js 0.188.0",
@@ -301,7 +375,10 @@
    "files": [
     "lib/three.module.js",
     "lib/three.core.js"
-   ]
+   ],
+   "name_en": "three.js 0.188.0",
+   "license_en": "MIT",
+   "changes_en": "Unchanged"
   },
   {
    "name": "Noto Serif Georgian, Noto Sans Georgian",
@@ -313,7 +390,10 @@
    "files": [
     "fonts/serif-ka.woff2",
     "fonts/sans-ka.woff2"
-   ]
+   ],
+   "name_en": "Noto Serif Georgian, Noto Sans Georgian",
+   "license_en": "SIL OFL 1.1",
+   "changes_en": "woff2, only the characters needed"
   }
  ]
 }
