@@ -394,6 +394,20 @@
    "name_en": "Noto Serif Georgian, Noto Sans Georgian",
    "license_en": "SIL OFL 1.1",
    "changes_en": "woff2, only the characters needed"
+  },
+  {
+   "name": "Tekhili (ტეხილი), მთავარი ეკრანის ქართული წარწერები",
+   "author": "ელენე კრასოვსკი / Elene Krasovski",
+   "link": "https://typeface.ge/ka/font/Tekhili",
+   "license": "უფასო პირადი, არაკომერციული გამოყენებისთვის; © 2026, ყველა უფლება დაცულია",
+   "license_url": "https://typeface.ge/tekhili-license.txt",
+   "changes": "ოთხი წარწერა გადაყვანილია ნახაზად; ფონტის ფაილი თამაშში არ დევს. ინგლისური ასოები თამაშისთვის ცალკე დავხატეთ",
+   "files": [
+    "js/lettering.js"
+   ],
+   "name_en": "Tekhili, Georgian lettering on the start screen",
+   "license_en": "Free for personal, non-commercial use; © 2026, all rights reserved",
+   "changes_en": "Four words or phrases converted to drawn shapes; the font file is not in the game. The English letters were drawn separately for this game"
   }
  ]
 }

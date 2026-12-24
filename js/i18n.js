@@ -1,5 +1,5 @@
 // Language: Georgian is the source text, English comes from en.js. ?lang=en opens the game in English.
-import {EN,RU} from './en.js';
+import {EN,RU} from './en.js';import {LET} from './lettering.js';
 const GE=/[ა-ჿ]/,CY=/[\u0400-\u052f]/,sub=[],nodes=[],attrs=[];let store=null;try{store=localStorage.getItem('sokhumi-lang')}catch{}
 const ask=new URLSearchParams(location.search).get('lang');export let lang=(ask||store)==='en'?'en':'ka';
 export const t=s=>lang==='ka'||!s?s:EN[s]??(s.startsWith('იტვირთება ')?'Loading '+s.slice(10):s);
@@ -12,9 +12,11 @@ export function place(s){if(lang==='ka'||!s)return s;if(EN[s])return EN[s];if(!C
 export const en=s=>{const k=lang;lang='en';const r=place(s);lang=k;return r};
 export const put=(el,ka)=>{el.dataset.ka=ka;el.textContent=t(ka)};
 export const onLang=f=>sub.push(f);
-export function paint(){document.documentElement.lang=lang;document.title=t('სოხუმი ველოსიპედით');for(const[n,s]of nodes)n.nodeValue=n.nodeValue.replace(/\S[\s\S]*\S|\S/,()=>t(s));for(const[e,a,s]of attrs)e.setAttribute(a,t(s));document.querySelectorAll('[data-ka]').forEach(e=>e.textContent=t(e.dataset.ka));
+// drawn words on the start screen; the real text stays for screen readers
+const lets=()=>document.querySelectorAll('[data-let]').forEach(e=>{const k=e.dataset.let;e.innerHTML=LET[k][lang==='ka'?0:1]+'<span class="vh"></span>';e.lastChild.textContent=t(k);e.classList.add('l')});
+export function paint(){lets();document.documentElement.lang=lang;document.title=t('სოხუმი ველოსიპედით');for(const[n,s]of nodes)n.nodeValue=n.nodeValue.replace(/\S[\s\S]*\S|\S/,()=>t(s));for(const[e,a,s]of attrs)e.setAttribute(a,t(s));document.querySelectorAll('[data-ka]').forEach(e=>e.textContent=t(e.dataset.ka));
  document.querySelectorAll('.lang').forEach(b=>{b.textContent=lang==='ka'?'English':'ქართული';b.lang=lang==='ka'?'en':'ka'});document.querySelectorAll('a[href^="credits"]').forEach(a=>a.href=lang==='ka'?'credits.html':'credits-en.html')}
 export function setLang(l){lang=l;try{localStorage.setItem('sokhumi-lang',l)}catch{}const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);history.replaceState(null,'',u)}paint();sub.forEach(f=>f())}
-const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(GE.test(n.nodeValue)&&!p.closest('.lang')&&p.tagName!=='SCRIPT')nodes.push([n,n.nodeValue.trim()])}
+const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(GE.test(n.nodeValue)&&!p.closest('.lang,[data-let]')&&p.tagName!=='SCRIPT')nodes.push([n,n.nodeValue.trim()])}
 document.querySelectorAll('[aria-label],[placeholder]').forEach(e=>{for(const a of['aria-label','placeholder']){const s=e.getAttribute(a);if(s&&GE.test(s))attrs.push([e,a,s])}});
 document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>setLang(lang==='ka'?'en':'ka'));paint();
