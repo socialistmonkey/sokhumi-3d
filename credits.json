@@ -395,6 +395,34 @@
    "changes_en": "woff2, only the characters needed"
   },
   {
+   "name": "საქართველოს დროშა (SVG)",
+   "author": "SKopp",
+   "link": "https://commons.wikimedia.org/wiki/File:Flag_of_Georgia.svg",
+   "license": "Public domain",
+   "license_url": "https://commons.wikimedia.org/wiki/File:Flag_of_Georgia.svg",
+   "changes": "უცვლელია",
+   "files": [
+    "data/flag-ge.svg"
+   ],
+   "name_en": "Flag of Georgia (SVG)",
+   "license_en": "Public domain",
+   "changes_en": "Unchanged"
+  },
+  {
+   "name": "აფხაზეთის დროშა (SVG)",
+   "author": "Achim1999",
+   "link": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Abkhazia.svg",
+   "license": "Public domain",
+   "license_url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Abkhazia.svg",
+   "changes": "უცვლელია",
+   "files": [
+    "data/flag-ab.svg"
+   ],
+   "name_en": "Flag of Abkhazia (SVG)",
+   "license_en": "Public domain",
+   "changes_en": "Unchanged"
+  },
+  {
    "name": "Tekhili (ტეხილი), მთავარი ეკრანის ქართული წარწერები",
    "author": "ელენე კრასოვსკი / Elene Krasovski",
    "link": "https://typeface.ge/ka/font/Tekhili",

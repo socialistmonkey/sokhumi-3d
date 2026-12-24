@@ -1,0 +1,15 @@
+// 27 September: grey dusk, smoke over the city, a tolling bell and dated texts. No combat. Smoke positions are invented.
+import * as THREE from '../lib/three.module.js';
+import {H,ll,rnd} from './core.js';import {U} from './mats.js';import {MEM} from './history.js';import {lang,onLang} from './i18n.js';import {setQuiet,toll} from './audio.js';
+const $=i=>document.getElementById(i);export let mem=false;let smoke=null,k=-1,clock=0,STEP=11;
+const SITES=[[41.0189,43.0046,18,1.5],[41.0193,43.0045,14,1.1],[41.0142,43.0021,8,1],[41.0251,43.0034,8,1.1],[41.0325,43.0032,8,.9],[41.0061,43.0052,10,1.2],[40.9967,43.0098,8,1],[41.0210,43.0122,8,.9]];
+export function initSmoke(scene){const n=30,r=rnd(927),g=new THREE.InstancedBufferGeometry(),q=new THREE.PlaneGeometry(1,1);g.index=q.index;g.setAttribute('position',q.attributes.position);const A=[],B=[];for(const[lo,la,y,s]of SITES){const[x,z]=ll(lo,la),h=H(x,z)+y;for(let i=0;i<n;i++){A.push(x+(r()-.5)*9*s,h,z+(r()-.5)*9*s,(i+r()*.6)/n);B.push(s,r(),r())}}g.setAttribute('aA',new THREE.InstancedBufferAttribute(new Float32Array(A),4));g.setAttribute('aB',new THREE.InstancedBufferAttribute(new Float32Array(B),3));g.instanceCount=n*SITES.length;
+ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:U.uT,uNoise:U.uNoise,uHaze:U.uHaze,uHD:U.uHD},vertexShader:`attribute vec4 aA;attribute vec3 aB;uniform float uT;varying vec2 vU;varying float vA,vR,vS;void main(){float a=fract(uT*.011+aA.w);float s=aB.x;vec3 p=aA.xyz;p.y+=pow(a,.8)*150.*s;p.x+=a*a*120.*s+sin(a*7.+aB.y*6.)*5.*a;p.z+=a*a*36.*s+cos(a*6.+aB.z*6.)*5.*a;float w=(9.+58.*pow(a,.75))*s;vec4 v=viewMatrix*vec4(p,1.);float c=cos(aB.y*6.28+uT*.02*(aB.z-.5)),d=sin(aB.y*6.28+uT*.02*(aB.z-.5));v.xy+=mat2(c,d,-d,c)*position.xy*w;vU=position.xy;vA=a;vS=aB.y;vR=length(v.xyz);gl_Position=projectionMatrix*v;}`,
+ fragmentShader:`uniform sampler2D uNoise;uniform vec3 uHaze;uniform float uHD,uT;varying vec2 vU;varying float vA,vR,vS;void main(){float r=length(vU)*2.;float n=texture2D(uNoise,vU*.33+vS*7.).r*.6+texture2D(uNoise,vU*.9+vS*3.-uT*.004).g*.4;float a=smoothstep(1.,.25,r+(n-.5)*.9)*smoothstep(0.,.06,vA)*pow(1.-vA,1.2)*.5;if(a<.004)discard;vec3 c=mix(vec3(.016,.015,.015),vec3(.10,.097,.095),clamp(vA*1.3+(n-.5)*.8,0.,1.));float f=1.-exp(-pow(vR/uHD,1.15));gl_FragColor=vec4(mix(c,uHaze,f),a);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`});smoke=new THREE.Mesh(g,m);smoke.frustumCulled=false;smoke.renderOrder=5;smoke.visible=false;scene.add(smoke);onLang(()=>mem&&text());$('memt').onclick=()=>next()}
+function text(){const e=MEM[k],a=lang==='ka'?0:1;$('mD').textContent=e[a];$('mP').textContent=e[a+2]}
+function next(){if(k>=MEM.length-1)return;k++;clock=0;$('memt').classList.remove('s');setTimeout(()=>{if(!mem)return;text();$('memt').classList.add('s');toll()},900)}
+export function setMemorial(v){mem=v;smoke.visible=v;document.body.classList.toggle('mem',v);$('memo').hidden=!v;setQuiet(v);$('memt').classList.remove('s');k=-1;if(v){clock=0;setTimeout(()=>mem&&k<0&&next(),1800)}}
+export function updateMemorial(dt){if(!mem||k<0)return;clock+=dt;if(clock>STEP)next()}
