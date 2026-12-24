@@ -8,7 +8,7 @@ import * as props from './props.js';
 import {initBike,bike,stepBike,look,keys,teleport,setFly} from './bike.js';
 import {initUI,updateUI,msg} from './ui.js';
 import {initAudio,updateAudio} from './audio.js';
-import {initLandmarks,updateLandmarks,PLACES} from './landmarks.js';
+import {initLandmarks,updateLandmarks,PLACES,TRI} from './landmarks.js';
 const $=i=>document.getElementById(i),url=new URLSearchParams(location.search),mobile=matchMedia('(pointer:coarse)').matches;
 export const Q={q:url.has('q')?+url.get('q'):mobile?0:2,R:0};Q.R=[260,400,480][Q.q];
 const ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance',reversedDepthBuffer:!mobile});ren.shadowMap.enabled=Q.q>0;ren.shadowMap.type=THREE.PCFShadowMap;ren.toneMapping=THREE.ACESFilmicToneMapping;let pr=Math.min(devicePixelRatio,mobile?1.4:1.5);ren.setPixelRatio(pr);ren.info.autoReset=false;
@@ -30,7 +30,7 @@ async function boot(){
  if(url.has('y')){bike.fly=true;bike.fy=+url.get('y');bike.pitch=+(url.get('p')||0)*Math.PI/180}
  tiles.queueChunks(bike.x,bike.z);tiles.updateTiles(bike.x,bike.z,Q.R);initUI();
  const N=()=>{const n=tiles.nearLeft();if(url.has('auto')?n>0:n>14){tiles.work(24);$('ld').firstChild.style.width='96%';requestAnimationFrame(N)}else{$('ld').firstChild.style.width='100%';$('lt').textContent='მზადაა';$('ride').disabled=$('fly').disabled=false;$('ride').onclick=()=>play(false);$('fly').onclick=()=>play(true);if(url.has('auto')){mode='play';$('start').hidden=true;$('hud').hidden=url.get('auto')==='0'}window.READY=1;last=performance.now();requestAnimationFrame(frame)}};N()}
-let last=0,acc=0,fr=0,slow=0;const st={fps:0,ms:0,calls:0,tris:0};window.STAT=st;window.G={cam,scene,ren,bike,T,applyTime,goTo,U,tiles,trees,Q,D,H,ll,PLACES};
+let last=0,acc=0,fr=0,slow=0;const st={fps:0,ms:0,calls:0,tris:0};window.STAT=st;window.G={cam,scene,ren,bike,T,applyTime,goTo,U,tiles,trees,Q,D,H,ll,PLACES,TRI};
 function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000,.1);last=now;U.uT.value+=dt;
  if(mode==='intro'){const t=U.uT.value*.022,c=ll(41.0215,42.9985);cam.position.set(c[0]-250+Math.sin(t+3.3)*650,135,c[1]+Math.cos(t+.35)*720);cam.lookAt(c[0]+60,26,c[1]-330)}else stepBike(dt,cam);
  const p=cam.position,hh=p.y-H(p.x,p.z);U.uCam.value.copy(p);if(hh>220)U.uCam.value.set(1e6,0,1e6);
