@@ -2,14 +2,14 @@
 <meta name="claude:search" content="ნამდვილი მასშტაბის 3D სოხუმი ბრაუზერში: ქალაქში ველოსიპედით პირველი პირიდან დადიხარ ან თავზე გადაუფრენ. ქუჩები, შენობები, მდინარეები, ხეები და რელიეფი ღია რუკებიდანაა. A 1:1 open-data 3D cycling and flight game of Sukhumi on the Black Sea.">
 <meta name="description" content="სოხუმი 1:1 მასშტაბით: იარე ველოსიპედით ნამდვილ ქუჩებზე ან გადაუფრინე ქალაქს.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head><body>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head><body class="intro">
 <canvas id="c" tabindex="0" aria-label="სოხუმის 3D ხედი"></canvas>
 <div id="hud" hidden>
- <div id="where"><b id="st"></b><span id="sub"></span></div>
- <div id="spd"><b id="kmh">0</b><span id="unit">კმ/სთ</span><i id="alt"></i></div>
+ <div id="where"><div id="plate"><b id="st"></b><span id="sub"></span></div><button id="bFind" aria-label="ძებნა"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 18 18"/></svg><span>სად წავიდეთ?</span><kbd>/</kbd></button></div>
+ <div id="spd"><svg id="dial" viewBox="0 0 160 160" aria-hidden="true"></svg><div id="rd"><b id="kmh">0</b><span id="unit">კმ/სთ</span></div><div id="odo" aria-hidden="true"></div><i id="alt"></i></div>
  <canvas id="mini" width="360" height="360" role="button" tabindex="0" aria-label="რუკის გახსნა"></canvas>
- <nav id="bar"><button id="bFly">გადაფრენა</button><button id="bFind">ძებნა</button><button id="bTime">დრო</button><button id="bSnd">ხმა</button><button id="bHelp">მართვა</button></nav>
- <div id="tm" class="pop" hidden><label for="hr">დღის დრო <output id="hro"></output></label><input id="hr" type="range" min="0" max="24" step="0.1"><label for="cl">ღრუბელი</label><input id="cl" type="range" min="0" max="0.75" step="0.01"></div>
+ <div id="day"><svg id="sky" viewBox="0 0 180 64" role="slider" tabindex="0" aria-label="დღის დრო" aria-valuemin="0" aria-valuemax="24"></svg><div id="dl"><output id="hro"></output><label><span>ღრუბელი</span><input id="cl" type="range" min="0" max="0.75" step="0.01"></label></div></div>
+ <nav id="bar"><div id="mode"><button id="bRide">ველოსიპედი</button><button id="bFly">ფრენა</button></div><button id="bSnd" class="ic" aria-label="ხმა"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 9h4l5-4v14l-5-4H3z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x0" d="m15.5 9 6 6m0-6-6 6"/></svg></button><button id="bHelp" class="ic" aria-label="მართვა"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12.5" rx="1.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14.5h10"/></svg></button></nav>
  <div id="joy" hidden><i></i></div><button id="brk" hidden>მუხრუჭი</button><div id="fl2" hidden><button id="up">ზევით</button><button id="dn">ქვევით</button></div>
  <div id="msg" role="status"></div>
 </div>

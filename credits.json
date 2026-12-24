@@ -381,17 +381,16 @@
    "changes_en": "Unchanged"
   },
   {
-   "name": "Noto Serif Georgian, Noto Sans Georgian",
+   "name": "Noto Sans Georgian",
    "author": "The Noto Project Authors",
    "link": "https://github.com/notofonts/georgian",
    "license": "SIL OFL 1.1",
    "license_url": "https://openfontlicense.org",
    "changes": "woff2, მხოლოდ საჭირო ნიშნები",
    "files": [
-    "fonts/serif-ka.woff2",
     "fonts/sans-ka.woff2"
    ],
-   "name_en": "Noto Serif Georgian, Noto Sans Georgian",
+   "name_en": "Noto Sans Georgian",
    "license_en": "SIL OFL 1.1",
    "changes_en": "woff2, only the characters needed"
   },

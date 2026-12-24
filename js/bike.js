@@ -2,6 +2,7 @@
 import * as THREE from '../lib/three.module.js';
 import {D,H,X0,X1,Z0,Z1,clamp,lerp} from './core.js';
 import {buildBike,poseBike,R} from './bikemodel.js';import {collide,buildingAt} from './tiles.js';import {ground,pts} from './props.js';
+import {trainHit} from './trains.js';
 export const bike={x:0,z:0,y:0,h:0,v:0,steer:0,fly:false,fy:60,pitch:0,yaw:0,slope:0,crank:0,lean:0,bump:0,fv:new THREE.Vector3()};export const keys={},look={x:0,y:0,joy:null,up:0};
 let rig,scene,ws=0;const V=THREE.Vector3;
 export function initBike(sc,cam,cv){scene=sc;rig=new THREE.Group();buildBike(rig);scene.add(rig);
@@ -10,7 +11,7 @@ export function initBike(sc,cam,cv){scene=sc;rig=new THREE.Group();buildBike(rig
 // put the rider on the nearest street, facing along it
 export function snap(x,z,h,free){let b=null,bd=1e9;for(const n of D.nav){for(let i=0;i<n.Q.length-1;i++){const a=n.Q[i],c=n.Q[i+1],dx=c[0]-a[0],dz=c[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1),0,1),px=a[0]+dx*t,pz=a[1]+dz*t,d=Math.hypot(px-x,pz-z);if(d<bd){bd=d;const l=Math.hypot(dx,dz)||1;b=[px,pz,dx/l,dz/l,n.w]}}}return b&&{x:b[0],z:b[1],dx:b[2],dz:b[3],w:b[4],d:bd}}
 export function teleport(x,z,h=0,street){x=clamp(x,X0+20,X1-20);z=clamp(z,Z0+20,Z1-20);let hd=h*Math.PI/180;const s=snap(x,z);if(s&&(street||buildingAt(x,z)>=0||H(x,z)<.3)){const a=Math.atan2(s.dx,-s.dz);const f=Math.cos(a-hd)>=0?1:-1;if(street)hd=f>0?a:a+Math.PI;x=s.x-s.dz*f*Math.min(s.w*.1,1);z=s.z+s.dx*f*Math.min(s.w*.1,1)}bike.x=x;bike.z=z;bike.h=hd;bike.v=0;bike.y=ground(x,z);look.x=look.y=0;if(bike.fly)bike.fy=Math.max(H(x,z)+45,bike.fy>200?200:bike.fy)}
-export function setFly(f){if(f===bike.fly)return;bike.fly=f;if(f){bike.fy=ground(bike.x,bike.z)+(f===1?2:55);bike.pitch=-.28;bike.fv.set(0,0,0)}else{const c=collide(bike.x,bike.z,.6);if(c||H(bike.x,bike.z)<.3)teleport(bike.x,bike.z,bike.h*180/Math.PI,true);bike.v=0;bike.pitch=0;bike.y=ground(bike.x,bike.z)}}
+export function setFly(f){if(f===bike.fly)return;bike.fly=f;if(f){bike.fy=ground(bike.x,bike.z)+(f===1?2:55);bike.pitch=-.28;bike.fv.set(0,0,0)}else{const c=collide(bike.x,bike.z,.6);if(c||H(bike.x,bike.z)<.3)teleport(bike.x,bike.z,bike.h*180/Math.PI,true);bike.v=0;bike.pitch=0;bike.y=ground(bike.x,bike.z)}D.syncFly?.()}
 const E=new THREE.Euler(0,0,0,'YXZ');
 // parked cars are solid: push the rider out along the nearer side
 let CG;function carHit(x,z){if(!CG){CG=new Map();for(const c of D.p.cars)if((c[0]*7+c[1]*3&7)<6){const k=Math.floor(c[0]/800)+Math.floor(c[1]/800)*4096;(CG.get(k)||CG.set(k,[]).get(k)).push([c[0]/100,c[1]/100,Math.sin(c[2]*Math.PI/180),-Math.cos(c[2]*Math.PI/180)])}}
@@ -20,7 +21,7 @@ export function stepBike(dt,cam){const j=look.joy,up=(keys.KeyW||keys.ArrowUp?1:
  rig.visible=true;const s=Math.sin(bike.h),c=Math.cos(bike.h),ya=ground(bike.x+s*.6,bike.z-c*.6,bike.y+1),yb=ground(bike.x-s*.5,bike.z+c*.5,bike.y+1);bike.slope=lerp(bike.slope,clamp((ya-yb)/1.1,-.6,.6),1-Math.exp(-dt*7));
  let a=0;const brake=keys.Space||look.brk;if(up)a+=up*(fast?4.4:3.1)*clamp(1.15-bike.v/(fast?13.5:8.2),0,1);if(dn&&bike.v>.3)a-=5*dn;else if(dn)a-=1.2;if(brake)a-=Math.sign(bike.v)*Math.min(7,Math.abs(bike.v)/dt);a-=9.81*bike.slope*(bike.slope>0?.42:.6);a-=.05*Math.sign(bike.v)+bike.v*Math.abs(bike.v)*.0065;if(!up&&!dn&&Math.abs(bike.v)<.35&&Math.abs(bike.slope)<.06){bike.v*=.8;a=0}if(!up&&!dn&&bike.v<0&&bike.slope>0)a=0,bike.v*=.9;
  bike.v=clamp(bike.v+a*dt,-1.4,17);bike.steer=lerp(bike.steer,st,1-Math.exp(-dt*(st?4.5:7)));const av=Math.abs(bike.v),mx=clamp(.62/(1+av*av*.03),.07,.62),yr=clamp(bike.v*Math.tan(bike.steer*mx)/1.05,-1.7,1.7);bike.h+=yr*dt;
- let nx=bike.x+Math.sin(bike.h)*bike.v*dt,nz=bike.z-Math.cos(bike.h)*bike.v*dt;const hit=collide(nx,nz,.55)||carHit(nx,nz);if(hit){const im=Math.sin(bike.h)*hit[2]-Math.cos(bike.h)*hit[3];nx=hit[0];nz=hit[1];if(im<-.25){bike.v*=im<-.75?-.12:.55;bike.bump=Math.min(1,av*.12)}}
+ let nx=bike.x+Math.sin(bike.h)*bike.v*dt,nz=bike.z-Math.cos(bike.h)*bike.v*dt;const hit=collide(nx,nz,.55)||carHit(nx,nz)||trainHit(nx,nz);if(hit){const im=Math.sin(bike.h)*hit[2]-Math.cos(bike.h)*hit[3];nx=hit[0];nz=hit[1];if(im<-.25){bike.v*=im<-.75?-.12:.55;bike.bump=Math.min(1,av*.12)}}
  const g=ground(nx,nz,bike.y+1);if(g<-.25||g-bike.y>1.1&&av<20&&dt<.05){bike.v*=-.2}else{bike.x=clamp(nx,X0+5,X1-5);bike.z=clamp(nz,Z0+5,Z1-5)}
  const gy=ground(bike.x,bike.z,bike.y+1);bike.y=lerp(bike.y,gy,1-Math.exp(-dt*(gy>bike.y?22:14)));bike.lean=lerp(bike.lean,clamp(yr*bike.v/9.81,-.55,.55),1-Math.exp(-dt*5));bike.crank+=up&&bike.v>0?bike.v*dt*1.12:0;ws=av<.25&&!up?1:0;bike.bump*=Math.exp(-dt*6);
  if(!bike.drag){bike.rel=(bike.rel||0)+dt;if(av>1&&bike.rel>1.2){look.x*=Math.exp(-dt*2);look.y*=Math.exp(-dt*2)}}
