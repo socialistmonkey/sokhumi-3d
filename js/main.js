@@ -44,5 +44,5 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000
  tiles.updateTiles(p.x,p.z,hh>260?120:Q.R);tiles.work(mode==='intro'?9:4.5);trees.updateTrees(p.x,p.z,Q.q?9000:3500);props.updateProps(p.x,p.z,dt,hh,U.uNight.value);if(!(st.k=(st.k||0)+1&15))for(const c of D.chunks)if(c.mesh)c.mesh.visible=hh>30||c.L.length>25||Math.hypot(c.cx-p.x,c.cz-p.z)<2400;updateLandmarks(p,dt);
  if(Q.q){const f=mode==='intro'?new THREE.Vector3(0,0,-160):new THREE.Vector3(0,0,-(bike.fly?Math.min(70+hh*.6,90):48));f.applyQuaternion(cam.quaternion);env.follow(p.x+f.x,H(p.x+f.x,p.z+f.z)+Math.min(hh*.3,30),p.z+f.z)}
  ren.info.reset();ren.render(scene,cam);st.calls=ren.info.render.calls;st.tris=ren.info.render.triangles;acc+=dt;fr++;if(acc>1){st.fps=fr/acc;if(!document.hidden&&!url.has('auto')){if(st.fps<40&&pr>.75){if(++slow>2){pr=Math.max(.75,pr-.2);ren.setPixelRatio(pr);size();slow=0}}else slow=0}acc=0;fr=0}
- if(mode==='play'){updateUI(dt);updateAudio(dt);updateNotes(dt,mem);updateMemorial(dt)}}
+ if(mode==='play'){updateUI(dt);updateAudio(dt,T.cl);updateNotes(dt,mem);updateMemorial(dt)}}
 boot().catch(e=>{console.error(e);put($('lt'),'ვერ ჩაიტვირთა. განაახლე გვერდი და სცადე თავიდან.')});
